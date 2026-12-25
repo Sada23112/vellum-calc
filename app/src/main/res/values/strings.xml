@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vellum Calc</string>
+    <string name="tab_calc">Calc</string>
+    <string name="tab_units">Units</string>
+    <string name="tab_split">Split</string>
+    <string name="label_sci">Sci</string>
+    <string name="label_history">History</string>
+    <string name="label_constants">JEE Constants</string>
+    <string name="empty_history">No calculations yet</string>
+    <string name="quick_convert_label">Quick convert · INR → USD</string>
+</resources>

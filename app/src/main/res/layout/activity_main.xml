@@ -1,0 +1,760 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp">
+
+    <!-- TOP BAR: Option 4 Segmented Mode Pill (Calc | Units | Split) + Sci toggle + History -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- Segmented Mode Pill -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_pill_track"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="3dp">
+
+            <TextView
+                android:id="@+id/tabCalc"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_pill_active"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/tab_calc"
+                android:textColor="@color/vellum_primary"
+                android:textSize="12.5sp" />
+
+            <TextView
+                android:id="@+id/tabUnits"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/tab_units"
+                android:textColor="@color/vellum_on_surface_variant"
+                android:textSize="12.5sp" />
+
+            <TextView
+                android:id="@+id/tabSplit"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/tab_split"
+                android:textColor="@color/vellum_on_surface_variant"
+                android:textSize="12.5sp" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Scientific Mode Toggle Pill -->
+        <TextView
+            android:id="@+id/btnToggleSci"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_pill_track"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="@string/label_sci"
+            android:textColor="@color/vellum_on_surface_variant"
+            android:textSize="12sp" />
+
+        <!-- History Ledger Sheet Button -->
+        <ImageButton
+            android:id="@+id/btnHistory"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_pill_track"
+            android:contentDescription="@string/label_history"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_history" />
+    </LinearLayout>
+
+    <!-- ========================================== -->
+    <!-- MODE 1: CALC (Option 4 + JEE Scientific)   -->
+    <!-- ========================================== -->
+    <LinearLayout
+        android:id="@+id/panelCalc"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- Smoked Glass Display Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1.08"
+            android:background="@drawable/bg_glass_bento"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp">
+
+            <!-- Compact mode indicators inside display card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnAngleMode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="26dp"
+                    android:background="@drawable/bg_key_sci"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:text="DEG"
+                    android:textColor="@color/vellum_primary"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/btnConstants"
+                    android:layout_width="wrap_content"
+                    android:layout_height="26dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_key_sci"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:text="Const"
+                    android:textColor="@color/vellum_on_surface_variant"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/btnAns"
+                    android:layout_width="wrap_content"
+                    android:layout_height="26dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_key_sci"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:text="Ans"
+                    android:textColor="@color/vellum_on_surface_variant"
+                    android:textSize="11sp" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/calcStatusHint"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/vellum_text_muted"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="1dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- Live Expression -->
+            <HorizontalScrollView
+                android:id="@+id/exprScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fillViewport="true"
+                android:scrollbars="none">
+
+                <TextView
+                    android:id="@+id/expressionText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="end"
+                    android:maxLines="1"
+                    android:text="0"
+                    android:textColor="@color/vellum_on_surface_variant"
+                    android:textSize="20sp" />
+            </HorizontalScrollView>
+
+            <!-- Bold Tabular Result -->
+            <TextView
+                android:id="@+id/resultText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:autoSizeMaxTextSize="44sp"
+                android:autoSizeMinTextSize="22sp"
+                android:autoSizeStepGranularity="2sp"
+                android:autoSizeTextType="uniform"
+                android:fontFamily="sans-serif-medium"
+                android:fontFeatureSettings="tnum"
+                android:gravity="end"
+                android:maxLines="1"
+                android:text="0"
+                android:textColor="@color/vellum_on_surface"
+                android:textSize="42sp" />
+
+            <!-- Hairline Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="8dp"
+                android:background="@color/glass_divider" />
+
+            <!-- Option 4 Secondary Preview Strip (INR -> USD offline rate or Sci notation) -->
+            <LinearLayout
+                android:id="@+id/quickConvertRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/quickConvertLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/quick_convert_label"
+                    android:textColor="@color/vellum_text_muted"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/quickConvertChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="26dp"
+                    android:background="@drawable/bg_pill_track"
+                    android:fontFamily="monospace"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:text="≈ $0.00"
+                    android:textColor="@color/vellum_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- COLLAPSIBLE JEE SCIENTIFIC STRIP (visible when Sci is toggled ON) -->
+        <LinearLayout
+            android:id="@+id/scientificStrip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/sci2nd" style="@style/VellumKeySci" android:text="2nd" android:textColor="@color/vellum_primary" />
+                <TextView android:id="@+id/sciSin" style="@style/VellumKeySci" android:text="sin" />
+                <TextView android:id="@+id/sciCos" style="@style/VellumKeySci" android:text="cos" />
+                <TextView android:id="@+id/sciTan" style="@style/VellumKeySci" android:text="tan" />
+                <TextView android:id="@+id/sciLn" style="@style/VellumKeySci" android:text="ln" />
+                <TextView android:id="@+id/sciLog" style="@style/VellumKeySci" android:text="log" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/sciLParen" style="@style/VellumKeySci" android:text="(" />
+                <TextView android:id="@+id/sciRParen" style="@style/VellumKeySci" android:text=")" />
+                <TextView android:id="@+id/sciSqrt" style="@style/VellumKeySci" android:text="√" />
+                <TextView android:id="@+id/sciPow" style="@style/VellumKeySci" android:text="xʸ" />
+                <TextView android:id="@+id/sciFact" style="@style/VellumKeySci" android:text="n!" />
+                <TextView android:id="@+id/sciPi" style="@style/VellumKeySci" android:text="π" />
+                <TextView android:id="@+id/sciE" style="@style/VellumKeySci" android:text="e" />
+                <TextView android:id="@+id/sciExp10" style="@style/VellumKeySci" android:text="×10ⁿ" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- OPTION 4 FROSTED KEYPAD -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:layout_weight="2.15"
+            android:orientation="vertical">
+
+            <!-- Row 1: AC, Backspace, %, ÷ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/keyAC"
+                    style="@style/VellumKeyFunc"
+                    android:text="AC"
+                    android:textColor="@color/vellum_tertiary"
+                    android:textSize="18sp" />
+
+                <FrameLayout
+                    android:id="@+id/keyBackspace"
+                    style="@style/VellumKeyFunc"
+                    android:background="@drawable/bg_key_glass">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Backspace"
+                        android:src="@drawable/ic_backspace" />
+                </FrameLayout>
+
+                <TextView android:id="@+id/keyPercent" style="@style/VellumKeyFunc" android:text="%" />
+                <TextView android:id="@+id/keyDiv" style="@style/VellumKeyOp" android:text="÷" />
+            </LinearLayout>
+
+            <!-- Row 2: 7 8 9 × -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/key7" style="@style/VellumKeyDigit" android:text="7" />
+                <TextView android:id="@+id/key8" style="@style/VellumKeyDigit" android:text="8" />
+                <TextView android:id="@+id/key9" style="@style/VellumKeyDigit" android:text="9" />
+                <TextView android:id="@+id/keyMul" style="@style/VellumKeyOp" android:text="×" />
+            </LinearLayout>
+
+            <!-- Row 3: 4 5 6 − -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/key4" style="@style/VellumKeyDigit" android:text="4" />
+                <TextView android:id="@+id/key5" style="@style/VellumKeyDigit" android:text="5" />
+                <TextView android:id="@+id/key6" style="@style/VellumKeyDigit" android:text="6" />
+                <TextView android:id="@+id/keySub" style="@style/VellumKeyOp" android:text="−" />
+            </LinearLayout>
+
+            <!-- Row 4: 1 2 3 + -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/key1" style="@style/VellumKeyDigit" android:text="1" />
+                <TextView android:id="@+id/key2" style="@style/VellumKeyDigit" android:text="2" />
+                <TextView android:id="@+id/key3" style="@style/VellumKeyDigit" android:text="3" />
+                <TextView android:id="@+id/keyAdd" style="@style/VellumKeyOp" android:text="+" />
+            </LinearLayout>
+
+            <!-- Row 5: Wide 0, ., = -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/key0"
+                    style="@style/VellumKeyDigit"
+                    android:layout_weight="2.04"
+                    android:text="0" />
+
+                <TextView android:id="@+id/keyDot" style="@style/VellumKeyDigit" android:text="." />
+
+                <TextView
+                    android:id="@+id/keyEquals"
+                    style="@style/VellumKeyBase"
+                    android:background="@drawable/bg_key_equals"
+                    android:text="="
+                    android:textColor="@color/vellum_on_primary"
+                    android:textSize="28sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ========================================== -->
+    <!-- MODE 2: UNITS (JEE Physics/Chem + INR/USD) -->
+    <!-- ========================================== -->
+    <ScrollView
+        android:id="@+id/panelUnits"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="14dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/unitCategoryRow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <!-- FROM card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_glass_bento"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="From"
+                        android:textColor="@color/vellum_text_muted"
+                        android:textSize="12sp" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/unitFromPicker"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:background="@drawable/bg_pill_track"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="eV ▾"
+                        android:textColor="@color/vellum_primary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/unitInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@android:color/transparent"
+                    android:fontFamily="monospace"
+                    android:fontFeatureSettings="tnum"
+                    android:hint="Enter value"
+                    android:inputType="numberDecimal|numberSigned"
+                    android:text="1"
+                    android:textColor="@color/vellum_on_surface"
+                    android:textColorHint="@color/vellum_text_muted"
+                    android:textSize="28sp" />
+            </LinearLayout>
+
+            <!-- Swap button -->
+            <ImageButton
+                android:id="@+id/unitSwapButton"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_pill_track"
+                android:contentDescription="Swap units"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_swap" />
+
+            <!-- TO card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_glass_bento"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="Result"
+                        android:textColor="@color/vellum_text_muted"
+                        android:textSize="12sp" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/unitToPicker"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:background="@drawable/bg_pill_track"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="J ▾"
+                        android:textColor="@color/vellum_primary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/unitOutput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="monospace"
+                    android:fontFeatureSettings="tnum"
+                    android:text="1.602177 × 10⁻¹⁹"
+                    android:textColor="@color/vellum_primary"
+                    android:textSize="26sp" />
+
+                <TextView
+                    android:id="@+id/unitHintText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="sans-serif"
+                    android:text="100% offline · tap currency rate to customize"
+                    android:textColor="@color/vellum_text_muted"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnSendUnitToCalc"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_key_op"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:text="Copy result to Calc"
+                android:textColor="@color/vellum_primary"
+                android:textSize="13.5sp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ========================================== -->
+    <!-- MODE 3: SPLIT (Fast Bill / Group Splitter) -->
+    <!-- ========================================== -->
+    <ScrollView
+        android:id="@+id/panelSplit"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="14dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Bill total card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_glass_bento"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Total bill (₹)"
+                    android:textColor="@color/vellum_text_muted"
+                    android:textSize="12sp" />
+
+                <EditText
+                    android:id="@+id/splitAmountInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@android:color/transparent"
+                    android:fontFamily="monospace"
+                    android:fontFeatureSettings="tnum"
+                    android:hint="0"
+                    android:inputType="numberDecimal"
+                    android:text="1463.20"
+                    android:textColor="@color/vellum_on_surface"
+                    android:textColorHint="@color/vellum_text_muted"
+                    android:textSize="32sp" />
+            </LinearLayout>
+
+            <!-- People stepper card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_glass_bento"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="People"
+                    android:textColor="@color/vellum_on_surface_variant"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/splitMinus"
+                    android:layout_width="40dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_key_glass"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="−"
+                    android:textColor="@color/vellum_on_surface"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/splitPeopleText"
+                    android:layout_width="48dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center"
+                    android:text="2"
+                    android:textColor="@color/vellum_on_surface"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/splitPlus"
+                    android:layout_width="40dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_key_glass"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="+"
+                    android:textColor="@color/vellum_primary"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+            <!-- Tip / Tax chips -->
+            <LinearLayout
+                android:id="@+id/splitTipRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal" />
+
+            <!-- Per person result card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_glass_bento"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Per person"
+                    android:textColor="@color/vellum_text_muted"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/splitPerPersonText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:fontFeatureSettings="tnum"
+                    android:text="₹ 731.60"
+                    android:textColor="@color/vellum_primary"
+                    android:textSize="36sp" />
+
+                <TextView
+                    android:id="@+id/splitTotalWithTaxText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="monospace"
+                    android:text="Total with 0% tax/tip: ₹ 1,463.20"
+                    android:textColor="@color/vellum_text_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

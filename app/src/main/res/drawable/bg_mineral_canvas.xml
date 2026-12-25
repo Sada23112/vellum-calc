@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Subtle brushed-mineral dark gradient matching Stitch screens -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:startColor="#171C1E"
+                android:centerColor="#111415"
+                android:endColor="#0B0D0E" />
+        </shape>
+    </item>
+    <!-- Soft angled metallic light sheen -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="420dp"
+                android:centerX="0.25"
+                android:centerY="0.28"
+                android:startColor="#24354046"
+                android:endColor="#00111415" />
+        </shape>
+    </item>
+</layer-list>

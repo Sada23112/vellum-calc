@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exact shared Vellum Design System tokens -->
+    <color name="vellum_primary">#96CFE4</color>
+    <color name="vellum_primary_container">#6BA4B8</color>
+    <color name="vellum_on_primary">#003543</color>
+    <color name="vellum_secondary_container">#354A51</color>
+    <color name="vellum_tertiary">#FAB988</color>
+    <color name="vellum_success">#6FB98F</color>
+    <color name="vellum_error">#FFB4AB</color>
+
+    <color name="vellum_bg">#111415</color>
+    <color name="glass_bento_fill">#B81D2021</color>
+    <color name="glass_key_fill">#BF212527</color>
+    <color name="glass_key_op_fill">#C8262E32</color>
+    <color name="glass_key_sci_fill">#B8191D1F</color>
+    <color name="glass_dialog_fill">#F0191C1D</color>
+    <color name="glass_pill_fill">#B51D2021</color>
+    <color name="glass_pill_active">#D9354A51</color>
+
+    <color name="glass_border_top">#5C9AA8AF</color>
+    <color name="glass_border_bottom">#3340484B</color>
+    <color name="glass_divider">#3840484B</color>
+
+    <color name="vellum_on_surface">#E6E8E9</color>
+    <color name="vellum_on_surface_variant">#B2BBC0</color>
+    <color name="vellum_text_muted">#8A9296</color>
+</resources>

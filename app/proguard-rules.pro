@@ -1,0 +1,2 @@
+-keep class app.vellum.calc.MainActivity { *; }
+-dontwarn kotlin.**
